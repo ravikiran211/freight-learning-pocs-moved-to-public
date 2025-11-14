@@ -1,0 +1,23 @@
+ravikiranvemparala@Ravis-MacBook-Air kafka-streaming % docker exec -it adde09d29995d45523dfa77f6c1354fc3cb13013caaaab91d45dddb7874c7e54 /bin/bash
+[appuser@adde09d29995 ~]$ kafka-console-consumer --topic test-topic-1 --bootstrap-server localhost:29092 --offset earliest --partition 1
+Hi
+hi
+this is 2nd msg
+kafka is awesome
+new trail
+^CProcessed a total of 5 messages
+[appuser@adde09d29995 ~]$ kafka-console-consumer --topic test-topic-1 --bootstrap-server localhost:29092
+this is third msg
+apple
+lion
+^CProcessed a total of 3 messages
+[appuser@adde09d29995 ~]$ kafka-console-consumer --topic test-topic-1 --bootstrap-server l
+ocalhost:29092 --partition 0 --offset 1
+apple
+lion
+^CProcessed a total of 2 messages
+[appuser@adde09d29995 ~]$ kafka-console-consumer --topic test-topic-1 --bootstrap-server localhost:29092 --partition 0 --offset 0
+this is third msg
+apple
+lion
+^CProcessed a total of 3 messages

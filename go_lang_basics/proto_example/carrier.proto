@@ -1,0 +1,23 @@
+syntax = "proto3";
+package carrier;
+
+option go_package = "proto_example/carrier_proto";
+
+message Carrier {
+    int64 carrier_id = 1;
+    string carrier_name = 2;
+    int64 total_deliveries = 3;
+    int64 total_on_time_deliveries = 4;
+}
+
+message GetCarrierHistoryRequest {
+    string carrier_id = 1;
+}
+
+message GetCarrierHistoryResponse {
+    Carrier carrier = 1;
+}
+
+service CarrierHistoryService {
+    rpc GetCarrierHistory(GetCarrierHistoryRequest) returns (GetCarrierHistoryResponse);
+}

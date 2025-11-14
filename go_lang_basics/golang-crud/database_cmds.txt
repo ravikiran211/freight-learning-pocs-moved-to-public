@@ -1,0 +1,10 @@
+1. docker start bookstore-db
+2. docker exec -it bookstore-db mysql -u root -p
+3.   CREATE DATABASE gocrud_app;
+4.   USE gocrud_app;
+5. CREATE TABLE users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(50),
+  email VARCHAR(100)
+);
+

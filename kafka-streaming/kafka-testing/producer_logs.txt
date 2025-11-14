@@ -1,0 +1,51 @@
+# producer testing
+ravikiranvemparala@Ravis-MacBook-Air kafka-streaming % docker exec -it adde09d29995d45523dfa77f6c1354fc3cb13013caaaab91d45dddb7874c7e54 /bin/bash
+[appuser@adde09d29995 ~]$ kakfa-topics --list --bootstrap-server localhost:29092
+bash: kakfa-topics: command not found
+[appuser@adde09d29995 ~]$ kafka-topics --list --bootstrap-server localhost:29092
+
+[appuser@adde09d29995 ~]$ kafka-topics --create --topic test-topic --bootstrap-server localhost:29092
+Created topic test-topic.
+[appuser@adde09d29995 ~]$ kafka-topics --describe --topic test-topic --bootstrap-server lo
+calhost:29092
+Topic: test-topic       TopicId: cmiWGsOFTwC9rW-05svGWA PartitionCount: 1       ReplicationFactor: 1      Configs: 
+        Topic: test-topic       Partition: 0    Leader: 2       Replicas: 2     Isr: 2
+[appuser@adde09d29995 ~]$ kafka-topics --create --topic test-topic-1 --partitions 3 --replication-factor 2 --bootstrap-server localhost:29092
+Created topic test-topic-1.
+[appuser@adde09d29995 ~]$ kafka-topics --describe --topic test-topic-1 --bootstrap-server localhost:29092
+Topic: test-topic-1     TopicId: ks15eYSKRUqFetlyFzTsQw PartitionCount: 3       ReplicationFactor: 2      Configs: 
+        Topic: test-topic-1     Partition: 0    Leader: 1       Replicas: 1,2   Isr: 1,2
+        Topic: test-topic-1     Partition: 1    Leader: 2       Replicas: 2,3   Isr: 2,3
+        Topic: test-topic-1     Partition: 2    Leader: 3       Replicas: 3,1   Isr: 3,1
+[appuser@adde09d29995 ~]$ kafka-get-offsets --topic test-topic-1 --bootstrap-server localhost:29092
+test-topic-1:0:0
+test-topic-1:1:0
+test-topic-1:2:0
+[appuser@adde09d29995 ~]$ kafka-console-producer --topic test-topic-1 --bootstrap-server localhost:29092
+Hi
+>>hi
+>this is 2nd msg
+>kafka is awesome
+>^C[appuser@adde09d29995 ~]$ kafkaget-offsets --topic test-topic-1 --bootstrap-server loca
+lhost:29092
+bash: kafka-kaget-offsets: command not found
+[appuser@adde09d29995 ~]$ kafka-get-offsets --topic test-topic-1 --bootstrap-server localh
+ost:29092
+test-topic-1:0:0
+test-topic-1:1:4
+test-topic-1:2:0
+[appuser@adde09d29995 ~]$ kafka-console-producer --topic test-topic-1 --bootstrap-server localhost:29092
+>new trail
+>^C[appuser@adde09d29995 ~]$ kafget-offsets --topic test-topic-1 --bootstrap-server localhost:29092
+test-topic-1:0:0
+test-topic-1:1:5
+test-topic-1:2:0
+[appuser@adde09d29995 ~]$ kafka-console-producer --topic test-topic-1 --bootstrap-server localhost:29092
+>this is third msg
+>apple
+>lion
+>^C[appuser@adde09d29995 ~]$ kafget-offsets --topic test-topic-1 --bootstrap-server localhost:29092
+test-topic-1:0:3
+test-topic-1:1:5
+test-topic-1:2:0
+
